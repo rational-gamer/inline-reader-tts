@@ -47,9 +47,9 @@ reader view.
 
 **Privacy.** Nothing is collected: no analytics, no telemetry, no account. The
 default engine is Google Translate, which sends the text of the chunk being read
-  to translate.google.com to obtain the audio; selecting Piper or Supertonic keeps
-  the text on your device, since those engines run locally. The audio cache is
-  local, expires on its own, and can be emptied from the options page.
+to translate.google.com to obtain the audio; selecting Piper or Supertonic keeps
+the text on your device, since those engines run locally. The audio cache is
+local, expires on its own, and can be emptied from the options page.
 
 ## Categories
 
