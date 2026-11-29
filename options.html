@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inline Reader TTS — Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1>Text-to-speech settings</h1>
+    <p class="hint">These settings apply to every site. The <span class="help-sample">?</span> buttons explain each parameter and link to the full reference.</p>
+
+    <section>
+      <h2>Engine and voice</h2>
+      <div class="field">
+        <label for="engine">Engine</label>
+        <select id="engine"></select>
+        <p id="engineDescription" class="hint"></p>
+      </div>
+      <div class="field">
+        <label for="voice">Voice</label>
+        <select id="voice"></select>
+      </div>
+    </section>
+
+    <section>
+      <h2>Playback</h2>
+      <div class="field">
+        <label for="volume">Volume <output id="volumeOut"></output></label>
+        <input type="range" id="volume" min="0" max="100" step="1">
+      </div>
+      <div class="field">
+        <label for="gain">Amplification <output id="gainOut"></output></label>
+        <input type="range" id="gain" min="0" max="24" step="1">
+        <p class="hint">Above 0 dB, a limiter prevents clipping. The useful range is roughly +6 to +12 dB.</p>
+      </div>
+
+      <h3>Equalizer</h3>
+      <div class="field">
+        <label class="check" for="eqEnabled"><input type="checkbox" id="eqEnabled"> Enable the equalizer</label>
+      </div>
+      <div class="field">
+        <label for="deEssDb">De-esser <output id="deEssDbOut"></output></label>
+        <input type="range" id="deEssDb" min="-18" max="0" step="1">
+        <p class="hint">Cuts the harsh band above the de-esser frequency; -4 dB is a good start.</p>
+      </div>
+      <div class="field">
+        <label for="deEssHz">De-esser frequency <output id="deEssHzOut"></output></label>
+        <input type="range" id="deEssHz" min="3000" max="10000" step="250">
+        <p class="hint">Lower it to catch more of the "s" and "sh" energy.</p>
+      </div>
+      <div class="field">
+        <label for="presenceDb">Presence <output id="presenceDbOut"></output></label>
+        <input type="range" id="presenceDb" min="-9" max="9" step="1">
+        <p class="hint">Restores the clarity lost to the de-esser.</p>
+      </div>
+      <div class="field">
+        <label for="presenceHz">Presence frequency <output id="presenceHzOut"></output></label>
+        <input type="range" id="presenceHz" min="1000" max="6000" step="250">
+        <p class="hint">2-3 kHz for clarity, 4-6 kHz for bite.</p>
+      </div>
+      <div class="field">
+        <label for="warmthDb">Warmth <output id="warmthDbOut"></output></label>
+        <input type="range" id="warmthDb" min="-9" max="9" step="1">
+        <p class="hint">Adds body to a thin voice.</p>
+      </div>
+      <div class="field">
+        <label for="warmthHz">Warmth frequency <output id="warmthHzOut"></output></label>
+        <input type="range" id="warmthHz" min="80" max="500" step="10">
+        <p class="hint">150-250 Hz is the natural range.</p>
+      </div>
+      <div class="field">
+        <label for="lowpassHz">Low-pass filter</label>
+        <select id="lowpassHz">
+          <option value="0">Off</option>
+          <option value="16000">16 kHz</option>
+          <option value="14000">14 kHz</option>
+          <option value="12000">12 kHz</option>
+          <option value="10000">10 kHz</option>
+          <option value="8000">8 kHz</option>
+          <option value="6000">6 kHz</option>
+        </select>
+        <p class="hint">Removes the top octave entirely; use it after the de-esser.</p>
+      </div>
+
+      <h3>Graphic equalizer</h3>
+      <div class="field">
+        <label for="eqGraph">Response <output id="graphicOut"></output></label>
+        <svg id="eqGraph" class="eq-graph" viewBox="0 0 360 160" role="group" aria-label="Equalizer response curve"></svg>
+        <p class="hint">Drag a point to set the gain of its band; the curve is the combined response of every band, and keeps the slope of the last segment past the outer points.</p>
+        <div class="buttons">
+          <button id="resetGraphic" type="button">Reset the graphic equalizer</button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Audio encoding</h2>
+      <p class="hint">Used for the cached segments and for the MP4 export. Higher bitrates remove the harsh edge on sibilants.</p>
+      <div class="field">
+        <label for="codec">Codec</label>
+        <select id="codec">
+          <option value="opus">Opus (compressed)</option>
+          <option value="pcm">PCM 16-bit (uncompressed)</option>
+        </select>
+        <p class="hint">Opus is compact; PCM is lossless but about ten times larger.</p>
+      </div>
+      <div class="field">
+        <label for="bitrate">Bitrate</label>
+        <select id="bitrate"></select>
+        <p class="hint">128 kbit/s is the default; 96-128 kbit/s removes most artifacts.</p>
+      </div>
+      <div class="field">
+        <label for="frameMs">Frame size</label>
+        <select id="frameMs"></select>
+        <p class="hint">20 ms is the standard compromise.</p>
+      </div>
+      <div class="field">
+        <label for="application">Encoder mode</label>
+        <select id="application">
+          <option value="audio">Audio (speech and music)</option>
+          <option value="voip">VoIP (low delay)</option>
+        </select>
+        <p class="hint">Audio is the right choice for playback.</p>
+      </div>
+      <div class="field">
+        <label for="complexity">Encoder complexity <output id="complexityOut"></output></label>
+        <input type="range" id="complexity" min="0" max="10" step="1">
+        <p class="hint">Higher is better but slower.</p>
+      </div>
+      <div class="field">
+        <label class="check" for="vbr"><input type="checkbox" id="vbr"> Variable bitrate</label>
+        <p class="hint">Spend more bits on complex passages.</p>
+      </div>
+      <div class="field">
+        <label for="bandwidth">Maximum bandwidth</label>
+        <select id="bandwidth">
+          <option value="narrowband">Narrowband (8 kHz)</option>
+          <option value="mediumband">Mediumband (12 kHz)</option>
+          <option value="wideband">Wideband (16 kHz)</option>
+          <option value="superwideband">Superwideband (24 kHz)</option>
+          <option value="fullband">Fullband (48 kHz)</option>
+        </select>
+        <p class="hint">Fullband keeps the most detail.</p>
+      </div>
+      <p id="codecHint" class="hint"></p>
+      <div class="field">
+        <label class="check" for="exportEq"><input type="checkbox" id="exportEq"> Apply the equalizer when exporting MP4</label>
+        <p class="hint">Re-encodes the export through the equalizer.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Engine-specific options</h2>
+      <p class="hint">Specific to the selected engine and voice; stored separately for each voice.</p>
+      <div id="engineOptions"></div>
+      <details id="advanced">
+        <summary>Advanced options</summary>
+        <div id="advancedOptions"></div>
+      </details>
+
+      <h3>Saved presets</h3>
+      <div class="field">
+        <label for="presetName">Name</label>
+        <input type="text" id="presetName" maxlength="120">
+      </div>
+      <div class="buttons">
+        <button id="savePreset" type="button">Save</button>
+        <button id="resetOptions" type="button">Default values</button>
+      </div>
+
+      <div class="field">
+        <label for="presets">Presets for this engine</label>
+        <select id="presets"></select>
+      </div>
+      <div class="buttons">
+        <button id="restorePreset" type="button">Restore</button>
+        <button id="deletePreset" type="button">Delete</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Test</h2>
+      <div class="field">
+        <label for="sample">Sample text (200 characters max.)</label>
+        <textarea id="sample" rows="3" maxlength="200">Hello! Here is a preview of the selected voice, with the chosen rate, volume and amplification.</textarea>
+      </div>
+      <div class="buttons">
+        <button id="test" type="button">▶ Test</button>
+        <button id="stopTest" type="button">⏹ Stop</button>
+      </div>
+      <p id="status" role="status"></p>
+    </section>
+
+    <section>
+      <h2>Storage</h2>
+      <p class="hint">Piper and Supertonic voices are downloaded once from Hugging Face, then kept on the device.</p>
+      <p id="storage" class="hint"></p>
+      <button id="clearCache" type="button">Delete downloaded models</button>
+      <p id="audioCache" class="hint"></p>
+      <button id="clearAudioCache" type="button">Delete cached audio</button>
+    </section>
+  </main>
+
+  <script src="settings.js"></script>
+  <script src="equalizer/eq.js"></script>
+  <script src="playback/player.js"></script>
+  <script src="options/dom.js"></script>
+  <script src="options/help.js"></script>
+  <script src="options/graph.js"></script>
+  <script src="options/playback.js"></script>
+  <script src="options/equalizer.js"></script>
+  <script src="options/encoding.js"></script>
+  <script src="options/engine.js"></script>
+  <script src="options/presets.js"></script>
+  <script src="options/storage.js"></script>
+  <script src="options/test.js"></script>
+  <script src="options/index.js"></script>
+</body>
+</html>

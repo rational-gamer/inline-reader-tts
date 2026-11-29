@@ -1,0 +1,25 @@
+/* Styles applied directly in the page (outside the player's shadow DOM) */
+
+.irtts-clickable {
+  cursor: pointer !important;
+  transition: background-color 0.15s ease;
+}
+.irtts-clickable:hover {
+  background-color: rgba(43, 108, 176, 0.08) !important;
+  outline: 1px dashed rgba(43, 108, 176, 0.4);
+  outline-offset: 3px;
+}
+
+.irtts-chunk-start {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  scroll-margin-top: 90px;
+  scroll-margin-bottom: 140px;
+}
+
+/* Leave room at the bottom of the page so the text is not hidden behind the
+   player bar, only while the player is active. */
+html.irtts-player-open body {
+  scroll-padding-bottom: 130px;
+}

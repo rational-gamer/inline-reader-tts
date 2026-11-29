@@ -1,0 +1,23 @@
+{
+  "name": "inline-reader-tts",
+  "private": true,
+  "description": "Dev tooling only: copies third-party runtime files into lib/ (node_modules is not packaged by web-ext).",
+  "scripts": {
+    "vendor": "node scripts/vendor.mjs",
+    "test": "node --test test/",
+    "lint": "web-ext lint",
+    "build": "web-ext build --overwrite-dest",
+    "debug": "web-ext run",
+    "source": "git archive --format=zip --prefix=inline-reader-tts/ -o web-ext-artifacts/source.zip HEAD -- . \":(exclude)lib\"",
+    "sign": "npm run sign:rc",
+    "sign:rc": "web-ext sign --channel=unlisted && node scripts/rename-signed.mjs",
+    "sign:listed": "npm run source && web-ext sign --channel=listed --amo-metadata amo-metadata.json --upload-source-code web-ext-artifacts/source.zip && node scripts/rename-signed.mjs"
+  },
+  "devDependencies": {
+    "@diffusionstudio/piper-wasm": "1.0.0",
+    "fake-indexeddb": "6.2.8",
+    "libopus-wasm": "0.4.1",
+    "onnxruntime-web": "1.30.0",
+    "web-ext": "10.8.0"
+  }
+}

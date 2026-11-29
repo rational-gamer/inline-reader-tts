@@ -1,0 +1,275 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="824" viewBox="0 0 1240 824" role="img" aria-labelledby="t d">
+  <title id="t">Inline Reader TTS pipeline</title>
+  <desc id="d">An article is cut into chunks, each chunk is synthesized by the selected engine, encoded to Opus and stored in an IndexedDB cache; playback decodes the current and next chunk, filters it through the equalizer and plays it through Web Audio, and the export re-encodes the cached chunks with the same equalizer before muxing them into an MP4 with one chapter per chunk.</desc>
+
+  <rect x="0" y="0" width="1240" height="824" fill="#ffffff"/>
+
+  <!-- panels -->
+  <rect x="28" y="28" width="536" height="252" rx="16" fill="#fafcff" stroke="#dde5f0"/>
+  <rect x="676" y="28" width="536" height="440" rx="16" fill="#fafcff" stroke="#dde5f0"/>
+  <rect x="28" y="496" width="536" height="300" rx="16" fill="#fafcff" stroke="#dde5f0"/>
+  <rect x="676" y="496" width="536" height="300" rx="16" fill="#fafcff" stroke="#dde5f0"/>
+
+  <!-- connectors: every arrow is anchored on the centres of its two blocks and
+       clipped at their borders; shaft and head are one filled polygon -->
+  <g>
+    <polygon points="198,160.2 218,160.2 218,166 232,158 218,150 218,155.8 198,155.8" fill="#5b6b80"/>
+    <polygon points="358.5,252.7 150.3,545.3 145.5,542.0 143.9,558.0 158.6,551.2 153.8,547.9 362.1,255.3" fill="#5b6b80"/>
+    <polygon points="121.8,614 121.8,623.9 117,623.9 124,636 131,623.9 126.2,623.9 126.2,614" fill="#5b6b80"/>
+    <polygon points="361.7,555.3 410.6,484.6 415.4,487.9 416.8,471.9 402.2,478.8 407.0,482.1 358.0,552.7" fill="#5b6b80"/>
+    <polygon points="550.5,317.6 724.6,159.1 728.5,163.3 733.5,148 717.7,151.5 721.6,155.8 547.6,314.4" fill="#2f6fa8"/>
+    <polygon points="568.9,445.1 724.7,531.2 721.9,536.2 738,536 729.7,522.2 726.9,527.3 571.1,441.3" fill="#2f6fa8"/>
+    <polygon points="828,125.1 835.2,125.2 835.1,128.1 844,123.1 835.3,117.9 835.2,120.8 828,120.7" fill="#5b6b80"/>
+    <polygon points="976,125.4 983.2,125.3 983.3,128.3 992,123 983.1,118 983.2,120.9 976,121" fill="#5b6b80"/>
+    <polygon points="793.8,600 793.8,614 788,614 796,628 804,614 798.2,614 798.2,600" fill="#5b6b80"/>
+    <polygon points="896,666.7 906.8,666.5 906.9,672 920,664.1 906.7,656.6 906.8,662.1 896,662.3" fill="#5b6b80"/>
+    <polygon points="1055.8,684 1055.8,700 1050,700 1058,714 1066,700 1060.2,700 1060.2,684" fill="#5b6b80"/>
+    <polygon points="881.7,448 864.3,455.2 870,459.3 825.7,521.2 820,517.2 818.9,536 836.3,528.8 830.6,524.7 874.9,462.8 880.6,466.8" fill="#b5762a"/>
+    <path d="M124,670 L200,670 L200,626 L204,626" fill="none" stroke="#5b6b80" stroke-width="4.4" stroke-linecap="butt" stroke-linejoin="miter"/>
+    <polygon points="204,633.5 216,626 204,618.5" fill="#5b6b80"/>
+    <path d="M124,670 L200,670 L204,670" fill="none" stroke="#5b6b80" stroke-width="4.4" stroke-linecap="butt" stroke-linejoin="miter"/>
+    <polygon points="204,677.5 216,670 204,662.5" fill="#5b6b80"/>
+    <path d="M124,670 L200,670 L200,714 L204,714" fill="none" stroke="#5b6b80" stroke-width="4.4" stroke-linecap="butt" stroke-linejoin="miter"/>
+    <polygon points="204,721.5 216,714 204,706.5" fill="#5b6b80"/>
+    <path d="M476,626 L496,626 L496,574 L488,574" fill="none" stroke="#5b6b80" stroke-width="4.4" stroke-linecap="butt" stroke-linejoin="miter"/>
+    <polygon points="488,566.5 476,574 488,581.5" fill="#5b6b80"/>
+    <path d="M476,670 L496,670 L496,574 L488,574" fill="none" stroke="#5b6b80" stroke-width="4.4" stroke-linecap="butt" stroke-linejoin="miter"/>
+    <polygon points="488,566.5 476,574 488,581.5" fill="#5b6b80"/>
+    <path d="M476,714 L496,714 L496,574 L488,574" fill="none" stroke="#5b6b80" stroke-width="4.4" stroke-linecap="butt" stroke-linejoin="miter"/>
+    <polygon points="488,566.5 476,574 488,581.5" fill="#5b6b80"/>
+  </g>
+
+  <g font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <!-- panel titles -->
+    <rect x="284" y="38" width="24" height="3" rx="1.5" fill="#4c6f9c"/>
+    <text x="296" y="54" font-size="12" font-weight="700" letter-spacing="1.2" fill="#5b6b80" text-anchor="middle">1 · PAGE → CHUNKS</text>
+    <rect x="932" y="38" width="24" height="3" rx="1.5" fill="#b5762a"/>
+    <text x="944" y="54" font-size="12" font-weight="700" letter-spacing="1.2" fill="#5b6b80" text-anchor="middle">3 · PLAYBACK</text>
+    <rect x="284" y="506" width="24" height="3" rx="1.5" fill="#7a5aa6"/>
+    <text x="296" y="522" font-size="12" font-weight="700" letter-spacing="1.2" fill="#5b6b80" text-anchor="middle">2 · SYNTHESIS</text>
+    <rect x="932" y="506" width="24" height="3" rx="1.5" fill="#b5762a"/>
+    <text x="944" y="522" font-size="12" font-weight="700" letter-spacing="1.2" fill="#5b6b80" text-anchor="middle">4 · EXPORT</text>
+
+    <!-- 1 · document -->
+    <rect x="48" y="68" width="150" height="180" rx="8" fill="#ffffff" stroke="#4c6f9c"/>
+    <circle cx="62" cy="80" r="3" fill="#b9c9dd"/>
+    <circle cx="72" cy="80" r="3" fill="#b9c9dd"/>
+    <circle cx="82" cy="80" r="3" fill="#b9c9dd"/>
+    <rect x="56" y="143" width="134" height="42" rx="4" fill="#2f6fa8" opacity="0.12"/>
+    <line x1="56" y1="143" x2="190" y2="143" stroke="#2f6fa8" stroke-dasharray="3 3" opacity="0.6"/>
+    <line x1="56" y1="185" x2="190" y2="185" stroke="#2f6fa8" stroke-dasharray="3 3" opacity="0.6"/>
+    <g fill="#c3d2e4">
+      <rect x="62" y="94" width="118" height="5" rx="2.5"/>
+      <rect x="62" y="108" width="104" height="5" rx="2.5"/>
+      <rect x="62" y="122" width="120" height="5" rx="2.5"/>
+      <rect x="62" y="150" width="112" height="5" rx="2.5"/>
+      <rect x="62" y="164" width="96" height="5" rx="2.5"/>
+      <rect x="62" y="178" width="118" height="5" rx="2.5"/>
+      <rect x="62" y="192" width="100" height="5" rx="2.5"/>
+      <rect x="62" y="206" width="116" height="5" rx="2.5"/>
+    </g>
+    <text x="123" y="266" font-size="11" fill="#5b6b80" text-anchor="middle">article · reader mode</text>
+
+    <!-- 1 · chunker -->
+    <rect x="232" y="96" width="316" height="124" rx="10" fill="#eaf1fa" stroke="#4c6f9c"/>
+    <text x="248" y="122" font-size="15" font-weight="700" fill="#16263d">Chunker</text>
+    <text x="248" y="142" font-size="12" fill="#16263d">≈ 50 words per chunk</text>
+    <text x="248" y="162" font-size="11" fill="#5b6b80">cut at paragraph end → sentence end</text>
+    <text x="248" y="178" font-size="11" fill="#5b6b80">→ clause → word, as a last resort</text>
+    <text x="248" y="198" font-size="11" fill="#5b6b80">fragments under 3 words absorbed</text>
+
+    <text x="232" y="232" font-size="10" fill="#5b6b80">chunks</text>
+    <g>
+      <rect x="232" y="238" width="52" height="16" rx="3" fill="#cfe0f2"/>
+      <rect x="288" y="238" width="44" height="16" rx="3" fill="#cfe0f2"/>
+      <rect x="336" y="238" width="60" height="16" rx="3" fill="#2f6fa8"/>
+      <rect x="400" y="238" width="38" height="16" rx="3" fill="#cfe0f2"/>
+      <rect x="442" y="238" width="56" height="16" rx="3" fill="#cfe0f2"/>
+      <rect x="502" y="238" width="46" height="16" rx="3" fill="#cfe0f2"/>
+    </g>
+    <text x="212" y="404" font-size="9" fill="#5b6b80" text-anchor="end">chunks</text>
+
+    <!-- 2 · queue -->
+    <rect x="48" y="558" width="152" height="56" rx="10" fill="#f4ecfb" stroke="#7a5aa6"/>
+    <text x="64" y="580" font-size="12.5" font-weight="700" fill="#2a1b3d">serial queue</text>
+    <text x="64" y="596" font-size="10" fill="#4a3a63">1 chunk at a time</text>
+    <text x="64" y="609" font-size="10" fill="#4a3a63">stale gens aborted</text>
+
+    <!-- 2 · cache hit -->
+    <polygon points="124,636 184,670 124,704 64,670" fill="#fff6d6" stroke="#b8912f"/>
+    <text x="124" y="666" font-size="11.5" font-weight="700" fill="#3a2f0a" text-anchor="middle">cache hit?</text>
+    <text x="124" y="682" font-size="9" fill="#6b5a1e" text-anchor="middle">SHA-256 key</text>
+
+    <!-- 2 · engines -->
+    <rect x="216" y="606" width="260" height="40" rx="9" fill="#f4ecfb" stroke="#7a5aa6"/>
+    <text x="232" y="626" font-size="12" font-weight="700" fill="#2a1b3d">Google Translate ★ default</text>
+    <text x="232" y="640" font-size="10" fill="#4a3a63">online · 200 char cap</text>
+
+    <rect x="216" y="650" width="260" height="40" rx="9" fill="#f4ecfb" stroke="#7a5aa6"/>
+    <text x="232" y="670" font-size="12" font-weight="700" fill="#2a1b3d">Piper</text>
+    <text x="232" y="684" font-size="10" fill="#4a3a63">local ONNX · 20–110 MB</text>
+
+    <rect x="216" y="694" width="260" height="40" rx="9" fill="#f4ecfb" stroke="#7a5aa6"/>
+    <text x="232" y="714" font-size="12" font-weight="700" fill="#2a1b3d">Supertonic 3</text>
+    <text x="232" y="728" font-size="10" fill="#4a3a63">local ONNX · ~400 MB</text>
+
+    <!-- 2 · opus -->
+    <rect x="216" y="554" width="260" height="40" rx="10" fill="#f4ecfb" stroke="#7a5aa6"/>
+    <text x="232" y="574" font-size="12" font-weight="700" fill="#2a1b3d">Opus encode</text>
+    <text x="232" y="588" font-size="10" fill="#4a3a63">48 kHz mono · 128 kbit/s VBR · ~16 kB/s</text>
+
+    <!-- cache hub: cylinder -->
+    <path d="M370,316 V460 A100,14 0 0 0 570,460 V316" fill="#e8f5ee" stroke="#3f7d5c"/>
+    <ellipse cx="470" cy="316" rx="100" ry="14" fill="#d3ecdd" stroke="#3f7d5c"/>
+    <text x="470" y="352" font-size="14" font-weight="700" fill="#122b1f" text-anchor="middle">IndexedDB cache</text>
+    <text x="470" y="374" font-size="11" fill="#2c5741" text-anchor="middle">200 MB · LRU eviction</text>
+    <text x="470" y="396" font-size="10" fill="#2c5741" text-anchor="middle">keyed by SHA-256 of engine,</text>
+    <text x="470" y="410" font-size="10" fill="#2c5741" text-anchor="middle">voice, options, language and text</text>
+    <text x="470" y="430" font-size="9" fill="#2c5741" text-anchor="middle">per pageId · other pages purged</text>
+    <text x="470" y="444" font-size="9" fill="#2c5741" text-anchor="middle">after 15 min · cleared on option change</text>
+
+    <!-- 3 · decode -->
+    <rect x="696" y="96" width="132" height="52" rx="9" fill="#fdf2e4" stroke="#b5762a"/>
+    <text x="712" y="120" font-size="12" font-weight="700" fill="#3a2410">decode</text>
+    <text x="712" y="136" font-size="10" fill="#6b4a24">current + next only</text>
+
+    <!-- 3 · web audio -->
+    <rect x="844" y="96" width="132" height="56" rx="9" fill="#fdf2e4" stroke="#b5762a"/>
+    <text x="860" y="118" font-size="12" font-weight="700" fill="#3a2410">Web Audio</text>
+    <text x="860" y="134" font-size="10" fill="#6b4a24">GainNode + limiter</text>
+    <text x="860" y="146" font-size="10" fill="#6b4a24">0 to +24 dB</text>
+
+    <!-- 3 · waveform -->
+    <g fill="#b5762a">
+      <rect x="992" y="118" width="8" height="8" rx="2"/>
+      <rect x="1006" y="112" width="8" height="20" rx="2"/>
+      <rect x="1020" y="104" width="8" height="36" rx="2"/>
+      <rect x="1034" y="96" width="8" height="52" rx="2"/>
+      <rect x="1048" y="102" width="8" height="40" rx="2"/>
+      <rect x="1062" y="110" width="8" height="24" rx="2"/>
+      <rect x="1076" y="116" width="8" height="12" rx="2"/>
+      <rect x="1090" y="108" width="8" height="28" rx="2"/>
+      <rect x="1104" y="98" width="8" height="48" rx="2"/>
+      <rect x="1118" y="106" width="8" height="32" rx="2"/>
+      <rect x="1132" y="114" width="8" height="16" rx="2"/>
+      <rect x="1146" y="100" width="8" height="44" rx="2"/>
+      <rect x="1160" y="110" width="8" height="24" rx="2"/>
+    </g>
+
+    <!-- 3 · progress bar -->
+    <rect x="760" y="196" width="348" height="18" rx="9" fill="#eef2f7"/>
+    <path d="M769,196 H900 A9,9 0 0 1 900,214 H769 A9,9 0 0 1 769,196 Z" fill="#2f6fa8"/>
+    <rect x="900" y="196" width="208" height="18" fill="#c9d3de"/>
+    <rect x="760" y="196" width="348" height="18" rx="9" fill="none" stroke="#dde5f0"/>
+    <g stroke="#ffffff" stroke-width="1.5" opacity="0.9">
+      <line x1="830" y1="198" x2="830" y2="212"/>
+      <line x1="900" y1="198" x2="900" y2="212"/>
+      <line x1="970" y1="198" x2="970" y2="212"/>
+      <line x1="1040" y1="198" x2="1040" y2="212"/>
+    </g>
+    <rect x="760" y="232" width="10" height="10" rx="2" fill="#2f6fa8"/>
+    <text x="776" y="241" font-size="10" fill="#5b6b80">played</text>
+    <rect x="828" y="232" width="10" height="10" rx="2" fill="#c9d3de"/>
+    <text x="844" y="241" font-size="10" fill="#5b6b80">buffered</text>
+    <text x="916" y="241" font-size="10" fill="#5b6b80">auto-scroll to the current chunk</text>
+
+    <!-- 3 · equalizer -->
+    <rect x="696" y="268" width="500" height="180" rx="9" fill="#fdf2e4" stroke="#b5762a"/>
+    <text x="712" y="292" font-size="12.5" font-weight="700" fill="#3a2410">equalizer</text>
+    <text x="1180" y="292" font-size="10" fill="#6b4a24" text-anchor="end">applied before the gain stage</text>
+    <text x="712" y="308" font-size="10" fill="#6b4a24">de-esser · presence · warmth · low-pass · 7-band graphic</text>
+
+    <g stroke="#e6d3b8" stroke-width="1">
+      <line x1="712" y1="328" x2="1180" y2="328"/>
+      <line x1="712" y1="352" x2="1180" y2="352"/>
+      <line x1="712" y1="400" x2="1180" y2="400"/>
+      <line x1="712" y1="424" x2="1180" y2="424"/>
+    </g>
+    <line x1="712" y1="376" x2="1180" y2="376" stroke="#c9a97c" stroke-width="1"/>
+    <g stroke="#e6d3b8" stroke-width="1" stroke-dasharray="2 3">
+      <line x1="781.0" y1="328" x2="781.0" y2="424"/>
+      <line x1="954.4" y1="328" x2="954.4" y2="424"/>
+      <line x1="1127.8" y1="328" x2="1127.8" y2="424"/>
+    </g>
+    <polyline fill="none" stroke="#b5762a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="712,372 760,374 797.8,376 850,376 902.2,376 954.4,376 1006.6,375 1030,369 1050,377 1058.8,384 1075.6,392 1095,395 1111,396 1140,402 1180,408"/>
+    <g fill="#b5762a" stroke="#ffffff" stroke-width="1.5">
+      <circle cx="797.8" cy="376" r="4"/>
+      <circle cx="850.0" cy="376" r="4"/>
+      <circle cx="902.2" cy="376" r="4"/>
+      <circle cx="954.4" cy="376" r="4"/>
+      <circle cx="1006.6" cy="376" r="4"/>
+      <circle cx="1058.8" cy="384" r="4"/>
+      <circle cx="1111.0" cy="396" r="4"/>
+    </g>
+    <g font-size="9" fill="#8a6a44" text-anchor="middle">
+      <text x="781.0" y="438">100</text>
+      <text x="954.4" y="438">1k</text>
+      <text x="1127.8" y="438">10k</text>
+    </g>
+    <text x="862" y="500" font-size="9" fill="#b5762a">EQ settings</text>
+
+    <!-- 4 · EQ re-encode -->
+    <rect x="696" y="536" width="200" height="64" rx="9" fill="#fdf2e4" stroke="#b5762a"/>
+    <text x="712" y="560" font-size="12.5" font-weight="700" fill="#3a2410">EQ re-encode</text>
+    <text x="712" y="578" font-size="10" fill="#6b4a24">decode · filter · re-encode</text>
+    <text x="712" y="592" font-size="10" fill="#6b4a24">only when the EQ is on</text>
+
+    <!-- 4 · muxer -->
+    <rect x="696" y="628" width="200" height="76" rx="9" fill="#fdf2e4" stroke="#b5762a"/>
+    <text x="712" y="654" font-size="13" font-weight="700" fill="#3a2410">MP4 muxer</text>
+    <text x="712" y="672" font-size="10.5" fill="#6b4a24">Opus in ISO BMFF</text>
+    <text x="712" y="688" font-size="10.5" fill="#6b4a24">moov before mdat</text>
+
+    <!-- 4 · chapters -->
+    <text x="920" y="632" font-size="10" fill="#5b6b80">one chapter per chunk</text>
+    <rect x="920" y="640" width="276" height="44" rx="6" fill="#ffffff" stroke="#b5762a"/>
+    <g fill="#f0d9bb">
+      <rect x="928" y="644" width="8" height="5" rx="1"/>
+      <rect x="946" y="644" width="8" height="5" rx="1"/>
+      <rect x="964" y="644" width="8" height="5" rx="1"/>
+      <rect x="982" y="644" width="8" height="5" rx="1"/>
+      <rect x="1000" y="644" width="8" height="5" rx="1"/>
+      <rect x="1018" y="644" width="8" height="5" rx="1"/>
+      <rect x="1036" y="644" width="8" height="5" rx="1"/>
+      <rect x="1054" y="644" width="8" height="5" rx="1"/>
+      <rect x="1072" y="644" width="8" height="5" rx="1"/>
+      <rect x="1090" y="644" width="8" height="5" rx="1"/>
+      <rect x="1108" y="644" width="8" height="5" rx="1"/>
+      <rect x="1126" y="644" width="8" height="5" rx="1"/>
+      <rect x="1144" y="644" width="8" height="5" rx="1"/>
+      <rect x="1162" y="644" width="8" height="5" rx="1"/>
+      <rect x="1180" y="644" width="8" height="5" rx="1"/>
+      <rect x="928" y="675" width="8" height="5" rx="1"/>
+      <rect x="946" y="675" width="8" height="5" rx="1"/>
+      <rect x="964" y="675" width="8" height="5" rx="1"/>
+      <rect x="982" y="675" width="8" height="5" rx="1"/>
+      <rect x="1000" y="675" width="8" height="5" rx="1"/>
+      <rect x="1018" y="675" width="8" height="5" rx="1"/>
+      <rect x="1036" y="675" width="8" height="5" rx="1"/>
+      <rect x="1054" y="675" width="8" height="5" rx="1"/>
+      <rect x="1072" y="675" width="8" height="5" rx="1"/>
+      <rect x="1090" y="675" width="8" height="5" rx="1"/>
+      <rect x="1108" y="675" width="8" height="5" rx="1"/>
+      <rect x="1126" y="675" width="8" height="5" rx="1"/>
+      <rect x="1144" y="675" width="8" height="5" rx="1"/>
+      <rect x="1162" y="675" width="8" height="5" rx="1"/>
+      <rect x="1180" y="675" width="8" height="5" rx="1"/>
+    </g>
+    <g stroke="#b5762a" stroke-dasharray="3 3" opacity="0.8">
+      <line x1="966" y1="650" x2="966" y2="674"/>
+      <line x1="1012" y1="650" x2="1012" y2="674"/>
+      <line x1="1058" y1="650" x2="1058" y2="674"/>
+      <line x1="1104" y1="650" x2="1104" y2="674"/>
+      <line x1="1150" y1="650" x2="1150" y2="674"/>
+    </g>
+    <text x="920" y="700" font-size="10" fill="#5b6b80">tref/chap · tx3g · chpl</text>
+
+    <!-- 4 · download -->
+    <rect x="920" y="714" width="276" height="52" rx="9" fill="#fdf2e4" stroke="#b5762a"/>
+    <path d="M940,730 V748 M934,742 L940,748 L946,742" fill="none" stroke="#3a2410" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="956" y="740" font-size="13" font-weight="700" fill="#3a2410">Download</text>
+    <text x="956" y="756" font-size="10" fill="#6b4a24">enabled once the page is fully buffered</text>
+
+    <text x="48" y="722" font-size="8.5" fill="#7a5aa6">↻ playback pulls the next chunk</text>
+  </g>
+</svg>

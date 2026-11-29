@@ -1,0 +1,91 @@
+{
+  "manifest_version": 3,
+  "name": "Inline Reader TTS",
+  "version": "2.4.7",
+  "description": "Reads the page aloud using the simplified content (like Reader Mode), with a fixed embedded player, chunk navigation and automatic scrolling.",
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "inline-reader-tts@rational-gamer.github.io",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "websiteContent"
+        ],
+        "optional": [
+
+        ]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": [
+          "websiteContent"
+        ],
+        "optional": [
+
+        ]
+      }
+    }
+  },
+
+  "permissions": ["storage", "unlimitedStorage"],
+  "host_permissions": ["<all_urls>"],
+
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+
+  "background": {
+    "scripts": [
+      "settings.js",
+      "lib/ort/ort.wasm.min.js",
+      "lib/piper/piper_phonemize.js",
+      "chunker/chunker.js",
+      "synthesis/engines/base.js",
+      "synthesis/engines/google.js",
+      "synthesis/engines/piper.js",
+      "synthesis/engines/supertonic.js",
+      "synthesis/encoding.js",
+      "equalizer/eq.js",
+      "export/track-export/mp4-muxer.js",
+      "export/track-export/index.js",
+      "synthesis/cache.js",
+      "synthesis/service.js",
+      "export/service.js",
+      "background.js"
+    ],
+    "persistent": false
+  },
+
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+
+  "action": {
+    "default_title": "Read the page aloud",
+    "default_icon": {
+      "16": "icons/icon.svg",
+      "32": "icons/icon.svg",
+      "48": "icons/icon.svg",
+      "96": "icons/icon.svg"
+    }
+  },
+
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["settings.js", "chunker/chunker.js", "playback/nav.js", "equalizer/eq.js", "playback/player.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}
