@@ -2,8 +2,9 @@
 
 Text to paste into the **Describe Add-on** step of the submission form. The
 fields are not sent by `npm run sign:listed`: `amo-metadata.json` only carries
-the version-level fields (release notes and reviewer notes), so the listing is
-filled in the web UI, where the screenshots and the icon are uploaded too.
+the version-level fields (license, release notes and reviewer notes), so the
+listing is filled in the web UI, where the screenshots and the icon are uploaded
+too.
 
 ## Name
 
@@ -73,7 +74,11 @@ repository where they can be triaged and closed.
 ## License
 
 **Mozilla Public License 2.0** (`MPL-2.0`). The full text is in `LICENSE` in the
-repository; paste it in the *License* field if AMO asks for the text.
+repository. The identifier is also declared in `amo-metadata.json` as
+`version.license`, which the listed channel requires: without it the upload is
+rejected with `400 {"version": {"license": ["This field, or custom_license, is
+required for listed versions."]}}`. `MPL-2.0` is a standard SPDX identifier on
+AMO's list, so no `custom_license` text is needed.
 
 ## Privacy policy
 

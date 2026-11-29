@@ -81,3 +81,19 @@ npm run lint
 
 `npm test` runs the Node test suite (chunker, codec, cache, muxer, navigation,
 background pipeline). `npm run lint` runs `web-ext lint`.
+
+## Listed submission metadata
+
+`npm run sign:listed` passes `amo-metadata.json` to `web-ext sign` with
+`--channel=listed`. The AMO submission API requires a license for every listed
+version, so `amo-metadata.json` declares `version.license` as the SPDX identifier
+`MPL-2.0` (the same license as `LICENSE`). Without that field the upload fails
+with:
+
+```
+WebExtError: Submission failed (2): 400
+{"version": {"license": ["This field, or custom_license, is required for listed versions."]}}
+```
+
+Unlisted submissions (`npm run sign:rc`) do not require it. Keep the field when
+editing the release notes or the approval notes.
