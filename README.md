@@ -1,5 +1,7 @@
 # Inline Reader TTS — Firefox extension
 
+link to the released add-on on Mozilla add-on store [Inline Reader TTS](https://addons.mozilla.org/en-US/firefox/addon/270ffd1198eb46f5a985/)
+
 Reads the page aloud directly in the page (no new tab), based on reader-mode style main content detection, with a fixed player at the bottom of the screen, automatic scrolling to the current chunk and real volume amplification (Web Audio `GainNode` + limiter).
 
 Synthesis starts as soon as the player opens: the whole page is buffered in the background, every chunk is stored compressed (Opus) in a persistent cache, and a two-colour bar shows what is buffered versus what has been played.
